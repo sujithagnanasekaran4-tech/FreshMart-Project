@@ -1,0 +1,3 @@
+import React from 'react';
+import { ShoppingBasket, Menu, X, Sun, Moon } from 'lucide-react';
+export default function TopNavbar({account,dark,setDark,open,setOpen}) { return <header className="topbar"><button className="icon-btn mobile-menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><div className="brand"><div className="brand-mark"><ShoppingBasket/></div><span>Fresh<span className="brand-green">Mart</span></span></div><div className="top-actions"><button className="theme-btn" onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}<span>Theme</span></button><div className="profile-chip"><span className="avatar">{account?.name?.[0]?.toUpperCase()}</span><span className="profile-name">{account?.name}</span></div></div></header> }

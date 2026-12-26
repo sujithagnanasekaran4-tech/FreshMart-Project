@@ -1,0 +1,8 @@
+import React from 'react'
+import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
+export default function UserCart({cart,changeQty,removeCart,subtotal,notify,setCart}) {
+ const checkout=()=>{if(!cart.length)return; if(window.confirm(`Place demo order for ₹${subtotal}?`)){setCart([]);notify('Order placed successfully! (Demo)')}}
+ return <div className="page"><div className="page-heading"><div><span className="eyebrow">YOUR BASKET</span><h1>Shopping cart</h1><p>Review your items before checkout.</p></div><div className="heading-icon"><ShoppingBag/></div></div>
+ {!cart.length?<div className="empty-cart"><div>🛒</div><h2>Your cart is empty</h2><p>Add some fresh products from the shop.</p></div>:<div className="cart-layout"><section className="panel cart-panel">{cart.map(p=><div className="cart-line" key={p.id}><div className="cart-emoji">{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><span>₹{p.price} / {p.unit}</span></div><div className="qty-control"><button onClick={()=>changeQty(p.id,-1)}><Minus size={14}/></button><b>{p.qty}</b><button onClick={()=>changeQty(p.id,1)}><Plus size={14}/></button></div><b className="line-total">₹{p.price*p.qty}</b><button className="icon-btn remove-btn" onClick={()=>removeCart(p.id)}><Trash2 size={17}/></button></div>)}</section><aside className="panel summary"><h2>Order summary</h2><div><span>Subtotal</span><b>₹{subtotal}</b></div><div><span>Delivery</span><b className="free">FREE</b></div><div className="summary-total"><span>Total</span><strong>₹{subtotal}</strong></div><button className="primary full" onClick={checkout}>Checkout demo</button><small>Demo only – no real payment will be taken.</small></aside></div>}
+ </div>
+}

@@ -1,0 +1,5 @@
+import React from 'react'
+import { UserRound, ShieldCheck, LogOut } from 'lucide-react'
+export default function Profile({account,onLogout}) {
+ return <div className="page"><div className="page-heading"><div><span className="eyebrow">ACCOUNT</span><h1>My profile</h1><p>Your FreshMart account details.</p></div></div><section className="panel profile-panel"><div className="big-avatar">{account.name.charAt(0).toUpperCase()}</div><h2>{account.name}</h2><span className="role-tag">{account.role}</span><div className="profile-detail"><UserRound size={18}/><span><small>Display name</small><b>{account.name}</b></span></div><div className="profile-detail"><ShieldCheck size={18}/><span><small>Account type</small><b>{account.role==='admin'?'Administrator':'Customer'}</b></span></div><button className="secondary logout-profile" onClick={onLogout}><LogOut size={17}/> Logout</button></section></div>
+}

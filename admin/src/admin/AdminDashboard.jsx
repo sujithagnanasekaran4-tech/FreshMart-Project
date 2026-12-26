@@ -1,0 +1,8 @@
+import React from 'react'
+import { Boxes, Package, ShoppingCart, TrendingUp } from 'lucide-react'
+export default function AdminDashboard({products, cart}) {
+ const stock = products.reduce((s,p)=>s+Number(p.stock||0),0)
+ return <div className="page"><div className="page-heading"><div><span className="eyebrow">ADMIN PANEL</span><h1>Dashboard</h1><p>Here's what's happening in your store today.</p></div><div className="heading-icon"><TrendingUp/></div></div>
+ <div className="stats-grid"><div className="stat-card"><div className="stat-icon green"><Package/></div><span>Total products</span><strong>{products.length}</strong><small>Available in store</small></div><div className="stat-card"><div className="stat-icon blue"><Boxes/></div><span>Total stock units</span><strong>{stock}</strong><small>Across all products</small></div><div className="stat-card"><div className="stat-icon orange"><ShoppingCart/></div><span>Cart items</span><strong>{cart.reduce((s,x)=>s+x.qty,0)}</strong><small>In customer carts</small></div></div>
+ <section className="panel"><div className="section-title"><div><h2>Recently added products</h2><p>Your latest store inventory</p></div></div><div className="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead><tbody>{products.slice(-5).reverse().map(p=><tr key={p.id}><td><span className="table-product"><span className="product-emoji small-emoji">{p.emoji}</span><b>{p.name}</b></span></td><td>{p.category}</td><td>₹{p.price}</td><td><span className="stock-pill">{p.stock} units</span></td></tr>)}</tbody></table></div></section></div>
+}
